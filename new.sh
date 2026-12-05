@@ -12,11 +12,12 @@ dir="$root/$year/$day"
 debug "root=$root year=$year day=$day dir=$dir"
 
 mkdir -p "$dir"
-if [ -f "$dir/day$day.zig" ]; then
-  debug "day$day.zig exists, keeping it"
+if [ -f "$dir/day$day.go" ]; then
+  debug "day$day.go exists, keeping it"
 else
-  debug "copying template.zig to day$day.zig"
-  cp "$root/$year/template.zig" "$dir/day$day.zig"
+  debug "copying the templates to day$day.go and day${day}_test.go"
+  cp "$root/$year/_template.go" "$dir/day$day.go"
+  cp "$root/$year/_template_test.go" "$dir/day${day}_test.go"
 fi
 touch "$dir/ex"
 
@@ -44,4 +45,4 @@ else
   fi
   echo "Fetched $dir/in ($(wc -l < "$dir/in") lines)"
 fi
-echo "Paste the example into $dir/ex, then: cd $year/$day && zig test day$day.zig -fno-error-tracing"
+echo "Paste the example into $dir/ex, then: cd $year/$day && go test"
